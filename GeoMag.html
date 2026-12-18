@@ -1,0 +1,1863 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#102d2b">
+<meta name="description" content="ماهنامه فناوری اطلاعات مکانی؛ فضایی برای مقاله، آموزش، گفت‌وگو و پادکست در حوزه GIS، سنجش از دور و داده‌های مکانی.">
+<title>مکان‌نامه | ماهنامه فناوری اطلاعات مکانی</title>
+<style>
+:root{
+ --bg:#f4f5f0;--paper:#fff;--ink:#182f2d;--muted:#637570;
+ --line:#dbe3dc;--accent:#126b57;--soft:#e7f0e9;--gold:#edc66e;
+ --hero:#102d2b;--shadow:0 18px 55px #17392a0b;--radius:22px
+}
+[data-theme="dark"]{
+ --bg:#101c1b;--paper:#172725;--ink:#e5eee9;--muted:#a4b8af;
+ --line:#30443e;--accent:#8bd7b4;--soft:#253d33;--shadow:none
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;font-size:14px;line-height:1.9}
+button,input,select{font:inherit}
+button,a,input,select{-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
+ outline:3px solid #d69c36;outline-offset:4px
+}
+button:disabled{cursor:not-allowed;opacity:.65}
+.wrap{width:min(1180px,92%);margin:auto}
+.skip{position:fixed;top:-100px;right:20px;background:var(--gold);color:#102d2b;padding:12px;z-index:100}
+.skip:focus{top:12px}
+.topline{background:var(--hero);color:#d8e5dc;font-size:11px}
+.topline .wrap{display:flex;justify-content:space-between;gap:15px;padding:7px 0}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.header-inner{display:flex;align-items:center;gap:24px;min-height:86px}
+.brand{display:flex;align-items:center;gap:11px;flex-shrink:0}
+.mark{width:43px;height:43px;background:var(--accent);color:var(--paper);display:grid;place-items:center;border-radius:13px;font-size:26px}
+.brand strong{font-size:24px;letter-spacing:-1px;display:block;line-height:1.4}
+.brand small{color:var(--muted);font-size:9px}
+nav{display:flex;gap:22px;margin-inline-start:auto}
+nav a{font-size:12px;color:var(--muted)}
+nav a:hover{color:var(--accent)}
+.actions{display:flex;gap:8px}
+.icon-btn{background:var(--bg);border:1px solid var(--line);color:var(--ink);border-radius:12px;min-width:40px;min-height:40px;padding:6px 11px}
+.menu-btn{display:none}
+.eyebrow{font-size:11px;letter-spacing:.4px;color:var(--accent);font-weight:bold}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;background:var(--hero);color:#edf3ed;margin-top:30px;border-radius:28px;overflow:hidden;min-height:440px;position:relative}
+.hero-copy{padding:52px 42px;z-index:1}
+.hero .eyebrow{color:var(--gold)}
+h1{font-size:clamp(29px,3.8vw,49px);line-height:1.6;letter-spacing:-1.7px;margin:18px 0}
+h1 span{color:var(--gold)}
+.hero p{color:#b8cfc4;max-width:450px;font-size:13px}
+.hero-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:11px 19px;border-radius:11px;border:1px solid transparent;background:var(--accent);color:var(--paper);font-weight:bold;font-size:12px}
+.btn.gold{background:var(--gold);color:#102d2b}
+.btn.ghost{background:transparent;border-color:#53746a;color:#e6f1e8}
+.hero-meta{margin-top:28px;font-size:10px;color:#b8cfc4}
+.map-art{position:relative;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,#25594a55,transparent 70%);min-height:330px}
+.map-art svg{width:100%;height:100%;position:absolute;inset:0}
+.map-label{position:absolute;bottom:32px;left:30px;right:30px;display:flex;justify-content:space-between;border-top:1px solid #7ea28b50;padding-top:13px;color:#b9d2c4;font-size:10px}
+.map-chip{position:absolute;top:30px;left:30px;border:1px solid #809e7150;border-radius:20px;padding:5px 12px;font-size:10px;color:#c1d9cc}
+.topic-strip{display:flex;align-items:center;gap:20px;padding:20px 4px;border-bottom:1px solid var(--line);overflow:auto;white-space:nowrap;font-size:11px}
+.topic-strip strong{color:var(--accent)}
+.topic-strip span{color:var(--muted)}
+section{padding-top:52px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:23px}
+h2{font-size:25px;letter-spacing:-.8px;margin:3px 0}
+.section-head p{margin:4px 0 0;color:var(--muted);font-size:12px}
+.small-link{font-size:12px;color:var(--accent);white-space:nowrap}
+.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:24px}
+.search{display:flex;align-items:center;gap:9px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px 13px;flex:1;min-width:220px}
+.search input{border:0;background:transparent;color:var(--ink);width:100%;padding:4px;min-width:0}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filter{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:9px;padding:8px 12px;font-size:11px}
+.filter[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:21px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:transform .2s}
+.card:hover{transform:translateY(-4px)}
+.card-art{height:175px;position:relative;overflow:hidden;background:var(--art,#214a40);color:#fff}
+.card-art::before{content:"";position:absolute;inset:-80px;background:repeating-radial-gradient(ellipse at 60% 50%,transparent 0 17px,#ffffff18 18px 19px,transparent 20px 32px);transform:rotate(-25deg)}
+.card-art::after{content:"";position:absolute;width:110px;height:110px;border:1px solid #ffffff50;left:40px;top:30px;transform:rotate(35deg);box-shadow:15px 15px 0 #ffffff0b,30px 30px 0 #ffffff09}
+.art-title{position:absolute;left:22px;bottom:17px;font:700 35px/1 Arial,sans-serif;letter-spacing:2px;opacity:.7;direction:ltr}
+.card-type{position:absolute;top:16px;right:16px;border:1px solid #ffffff45;background:#102d2b66;border-radius:8px;padding:3px 9px;font-size:10px}
+.card-body{padding:21px}
+.card-meta{font-size:10px;color:var(--muted);display:flex;justify-content:space-between}
+.card h3{font-size:16px;line-height:1.9;margin:11px 0 8px;min-height:60px}
+.title-button{text-align:right;background:none;padding:0;border:0;color:inherit;font:inherit;font-weight:bold}
+.title-button:hover{color:var(--accent)}
+.card p{font-size:12px;color:var(--muted);margin:0;min-height:68px}
+.card-foot{display:flex;align-items:center;justify-content:space-between;margin-top:17px;padding-top:13px;border-top:1px solid var(--line)}
+.read-btn{border:0;background:none;padding:0;color:var(--accent);font-size:11px;font-weight:bold}
+.save{background:none;border:1px solid var(--line);border-radius:8px;padding:3px 8px;color:var(--muted);font-size:11px}
+.save[aria-pressed="true"]{color:var(--accent);background:var(--soft)}
+.empty{padding:35px;text-align:center;background:var(--paper);border:1px dashed var(--line);border-radius:16px;color:var(--muted)}
+[hidden]{display:none!important}
+.feature-row{display:grid;grid-template-columns:1.15fr 1fr;gap:23px}
+.podcast{border-radius:24px;background:#243b44;color:#eff4f3;padding:32px;position:relative;overflow:hidden}
+.podcast .eyebrow{color:#b5d5ce}
+.podcast h3{font-size:24px;margin:13px 0}
+.podcast p{color:#c1d0d3;font-size:12px}
+.wave{height:65px;display:flex;align-items:center;gap:5px;margin:20px 0}
+.wave i{flex:1;background:#b6d4ca;opacity:.6;border-radius:5px;height:var(--h)}
+.note{font-size:11px;color:var(--muted)}
+.podcast .note{color:#c1d0d3}
+.editorial{background:var(--soft);border:1px solid var(--line);border-radius:24px;padding:32px}
+.editorial h3{font-size:23px;line-height:1.7;margin:12px 0}
+.editorial p{color:var(--muted);font-size:12px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.tags span{font-size:10px;border:1px solid var(--line);border-radius:20px;padding:4px 10px}
+.resources{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.resource{padding:25px;background:var(--paper);border:1px solid var(--line);border-radius:18px}
+.resource b{font-size:27px;color:var(--accent)}
+.resource h3{font-size:15px}
+.resource p{font-size:12px;color:var(--muted)}
+.archive{display:grid;grid-template-columns:180px 1fr;gap:30px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:30px}
+.cover{background:#244c40;color:#fff;padding:20px;aspect-ratio:3/4;border-radius:5px 13px 13px 5px;box-shadow:-10px 10px 0 var(--soft);position:relative;overflow:hidden}
+.cover::after{content:"◎";position:absolute;font:180px Arial;bottom:-35px;left:-15px;color:#d6bd7160}
+.cover strong{font-size:24px;display:block}
+.cover small{font-size:9px;color:#d8e8dc}
+.cover p{color:var(--gold);font-size:12px;max-width:100px}
+.archive h3{font-size:23px;margin:8px 0}
+.archive p{color:var(--muted);font-size:12px;max-width:650px}
+.newsletter{margin:52px 0;background:var(--soft);border:1px solid var(--line);border-radius:24px;padding:35px;display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
+.newsletter h2{font-size:24px}
+.newsletter p{font-size:12px;color:var(--muted)}
+.newsletter label{font-size:11px;display:block;margin-bottom:8px}
+.input-row{display:flex;gap:8px}
+.input-row input{min-width:0;flex:1;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--ink);direction:ltr;text-align:left}
+footer{background:var(--paper);border-top:1px solid var(--line);padding:35px 0 20px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:35px}
+footer p,footer a{font-size:12px;color:var(--muted)}
+footer h3{font-size:13px}
+footer a{display:block;margin:7px 0}
+.footer-bottom{border-top:1px solid var(--line);padding-top:17px;margin-top:25px;display:flex;justify-content:space-between;font-size:10px;color:var(--muted);gap:15px}
+dialog{padding:0;border:1px solid var(--line);border-radius:22px;background:var(--paper);color:var(--ink);width:min(740px,94vw);max-height:88vh}
+dialog::backdrop{background:#061e19bb;backdrop-filter:blur(5px)}
+.dialog-top{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;padding:14px 24px;border-bottom:1px solid var(--line);background:var(--paper);z-index:1}
+.article-content{padding:25px 32px 35px}
+.article-content h2{font-size:26px;line-height:1.7}
+.article-content h3{font-size:17px;margin-top:25px}
+.article-content p{font-size:14px;line-height:2.2}
+.article-content .disclaimer{background:var(--soft);padding:12px;border-radius:10px;font-size:11px;color:var(--muted)}
+.dialog-actions{display:flex;gap:10px;margin-top:25px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:60;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:12px;font-size:12px;max-width:90%;box-shadow:var(--shadow)}
+@media(max-width:950px){
+ nav{gap:12px}.header-inner{gap:12px}.brand small{display:none}
+ .hero-copy{padding:35px 27px}.grid{grid-template-columns:repeat(2,1fr)}
+ .resources{gap:10px}
+}
+@media(max-width:700px){
+ .topline .wrap span:last-child{display:none}
+ .header-inner{min-height:73px;flex-wrap:wrap}.brand{margin-inline-end:auto}
+ .brand strong{font-size:22px}.menu-btn{display:block}
+ nav{display:none;order:3;width:100%;padding:8px 0 18px;justify-content:space-between;margin:0;flex-wrap:wrap}
+ nav.open{display:flex}.hero{grid-template-columns:1fr;margin-top:20px}
+ .hero-copy{padding:30px 25px 10px}.map-art{min-height:250px}
+ h1{font-size:34px}.hero-meta{margin-top:20px}
+ .grid,.feature-row,.resources,.newsletter{grid-template-columns:1fr}
+ .card h3,.card p{min-height:0}.card-art{height:185px}
+ section{padding-top:38px}.section-head{align-items:start}
+ h2{font-size:22px}.section-head p{font-size:11px}
+ .archive{grid-template-columns:105px 1fr;gap:20px;padding:22px}
+ .cover{padding:12px}.cover strong{font-size:18px}.cover p{font-size:9px}
+ .archive h3{font-size:18px}
+ .newsletter{padding:25px;gap:15px}.input-row{flex-wrap:wrap}
+ .input-row input{width:100%;flex-basis:100%}
+ .footer-grid{grid-template-columns:1fr 1fr}.footer-grid>div:first-child{grid-column:1/-1}
+ .footer-bottom{flex-direction:column;gap:5px}
+ .article-content{padding:20px}.article-content h2{font-size:22px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}*{transition:none!important}
+}
+@media print{
+ header,.topline,main,footer,.toast{display:none!important}
+ dialog[open]{display:block;position:static;max-height:none;width:100%;border:0}
+ .dialog-top,.dialog-actions{display:none}
+ .article-content{padding:0;color:#000}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">رفتن به محتوای اصلی</a>
+<div class="topline">
+ <div class="wrap">
+  <span>نگاهی دقیق‌تر به جهان، از دریچه داده‌های مکانی</span>
+  <span>نسخه نمایشی تحریریه · فارسی و مستقل</span>
+ </div>
+</div>
+<header>
+ <div class="wrap header-inner">
+  <a class="brand" href="#main" aria-label="مکان‌نامه؛ صفحه اصلی">
+   <span class="mark" aria-hidden="true">◎</span>
+   <span><strong>مکان‌نامه</strong><small>ماهنامه فناوری اطلاعات مکانی</small></span>
+  </a>
+  <nav id="navigation" aria-label="منوی اصلی">
+   <a href="#library">مطالب</a>
+   <a href="#voices">صدا و گفت‌وگو</a>
+   <a href="#learning">یادگیری</a>
+   <a href="#archive">آرشیو</a>
+   <a href="#newsletter">خبرنامه</a>
+  </nav>
+  <div class="actions">
+   <button class="icon-btn" id="theme" aria-label="تغییر حالت روشن و تاریک" aria-pressed="false">◐</button>
+   <button class="icon-btn menu-btn" id="menu" aria-controls="navigation" aria-expanded="false">منو</button>
+  </div>
+ </div>
+</header>
+
+<main id="main" class="wrap">
+ <div class="hero">
+  <div class="hero-copy">
+   <div class="eyebrow">جغرافیا × داده × فناوری</div>
+   <h1>هر داده، یک مکان.<br>هر مکان، <span>یک داستان.</span></h1>
+   <p>ماهنامه فناوری اطلاعات مکانی (سیستم اطلاعات مکانی)؛ برای کسانی که جهان را با نقشه می‌خوانند و با داده بهتر می‌فهمند.</p>
+   <div class="hero-links">
+    <a class="btn gold" href="#library">مطالعه مطالب <span aria-hidden="true">↙</span></a>
+    
+    <a class="btn ghost" href="#archive">مشاهده شماره مجله</a>
+   </div>
+   <div class="hero-meta">GIS &nbsp; / &nbsp; Remote Sensing &nbsp; / &nbsp; Spatial Data Science</div>
+  </div>
+
+  <div class="map-art" aria-hidden="true">
+   <svg viewBox="0 0 540 450" preserveAspectRatio="xMidYMid slice">
+    <defs>
+     <pattern id="mapGrid" width="35" height="35" patternUnits="userSpaceOnUse">
+      <path d="M35 0H0V35" fill="none" stroke="#7bc3a0" stroke-width=".55" opacity=".25"/>
+     </pattern>
+     <radialGradient id="globeFill">
+      <stop offset="0%" stop-color="#397d64"/>
+      <stop offset="100%" stop-color="#173b34"/>
+     </radialGradient>
+     <clipPath id="globeClip">
+      <circle cx="270" cy="220" r="155"/>
+     </clipPath>
+    </defs>
+    <rect width="540" height="450" fill="url(#mapGrid)"/>
+    <g fill="none" stroke="#8ccab0" opacity=".22">
+     <circle cx="270" cy="220" r="191" stroke-dasharray="3 7"/>
+     <circle cx="270" cy="220" r="174"/>
+     <circle cx="270" cy="220" r="210" stroke-dasharray="1 10"/>
+     <path d="M20 220H520M270 10V430"/>
+    </g>
+    <circle cx="270" cy="220" r="155" fill="url(#globeFill)" stroke="#74a994" stroke-width="1.5"/>
+    <g clip-path="url(#globeClip)">
+     <g fill="none" stroke="#a4dbbf" stroke-width=".8" opacity=".32">
+      <ellipse cx="270" cy="220" rx="125" ry="155"/>
+      <ellipse cx="270" cy="220" rx="85" ry="155"/>
+      <ellipse cx="270" cy="220" rx="40" ry="155"/>
+      <ellipse cx="270" cy="220" rx="155" ry="120"/>
+      <ellipse cx="270" cy="220" rx="155" ry="78"/>
+      <ellipse cx="270" cy="220" rx="155" ry="35"/>
+      <path d="M115 220H425M270 65V375"/>
+     </g>
+     <g fill="#75ae8d" opacity=".65" stroke="#a9d5b6" stroke-width="1">
+      <path d="M130 128L174 101L211 111L224 138L210 156L190 163L184 193L165 207L151 176L132 170Z"/>
+      <path d="M184 206L211 205L235 234L227 259L216 289L196 311L187 274L175 246Z"/>
+      <path d="M248 132L272 107L307 113L323 129L350 115L392 135L413 163L385 181L355 174L339 202L309 189L296 172L270 177L254 160Z"/>
+      <path d="M245 179L284 181L305 207L296 244L277 275L255 262L247 229L232 207Z"/>
+      <path d="M355 255L380 242L405 253L412 280L389 298L359 285Z"/>
+     </g>
+     <g stroke="#edc66e" fill="none" stroke-width="1.5" opacity=".9">
+      <path d="M174 148Q245 47 330 150"/>
+      <path d="M330 150Q397 177 386 270"/>
+      <path d="M174 148Q213 175 270 213"/>
+      <path d="M270 213Q310 165 330 150"/>
+      <path d="M270 213Q230 290 205 259"/>
+      <path d="M205 259Q300 350 386 270"/>
+     </g>
+    </g>
+    <g fill="#edc66e" stroke="#173b34" stroke-width="3">
+     <circle cx="174" cy="148" r="5"/>
+     <circle cx="330" cy="150" r="6"/>
+     <circle cx="270" cy="213" r="5"/>
+     <circle cx="205" cy="259" r="5"/>
+     <circle cx="386" cy="270" r="5"/>
+    </g>
+    <g fill="none" stroke="#edc66e" opacity=".65">
+     <circle cx="330" cy="150" r="12"/>
+     <circle cx="330" cy="150" r="19"/>
+     <path d="M349 150H449V119H492" stroke-dasharray="4 4"/>
+     <path d="M174 148H86V180H42" stroke-dasharray="4 4"/>
+    </g>
+    <g font-family="monospace" font-size="10" fill="#b9d6c5">
+     <text x="436" y="110">GEO DATA</text>
+     <text x="41" y="195">NETWORK</text>
+     <text x="295" y="41">N</text>
+     <text x="62" y="339">SPATIAL</text>
+    </g>
+    <path d="M270 18L264 35L270 31L276 35Z" fill="#edc66e"/>
+   </svg>
+   <div class="map-chip">● &nbsp; GEOSPATIAL MAGAZINE</div>
+   <div class="map-label">
+    <span>تصویرسازی مفهومی شبکه مکانی</span>
+    <span dir="ltr">GIS / RS / AI</span>
+   </div>
+  </div>
+ </div>
+
+ <div class="topic-strip">
+  <strong>موضوعات تخصصی</strong>
+  <span>سیستم اطلاعات مکانی</span>
+  <span>✦</span>
+  <span>سنجش از دور</span>
+  <span>✦</span>
+  <span>هوش مصنوعی مکانی</span>
+  <span>✦</span>
+  <span>نقشه‌نگاری</span>
+  <span>✦</span>
+  <span>ژئودزی</span>
+  <span>✦</span>
+  <span>شهر هوشمند</span>
+  <span>✦</span>
+  <span>پهپاد و فتوگرامتری</span>
+ </div>
+
+ <section id="library">
+  <div class="section-head">
+   <div>
+    <div class="eyebrow">تحریریه مکان‌نامه</div>
+    <h2>تازه‌های مجله</h2>
+    <p>از مفاهیم پایه تا کاربردهای پیشرفته فناوری‌های مکانی</p>
+   </div>
+   <a class="small-link" href="#archive">آرشیو شماره‌ها ←</a>
+  </div>
+
+  <div class="toolbar">
+   <label class="search">
+    <span aria-hidden="true">⌕</span>
+    <input type="search" id="search" placeholder="جست‌وجو در مقالات، آموزش‌ها و موضوعات..." aria-label="جست‌وجوی مطالب">
+   </label>
+   <div class="filters" id="filters">
+    <button class="filter" data-filter="all" aria-pressed="true">همه مطالب</button>
+    <button class="filter" data-filter="مقاله" aria-pressed="false">مقاله</button>
+    <button class="filter" data-filter="آموزش" aria-pressed="false">آموزش</button>
+    <button class="filter" data-filter="تحلیل" aria-pressed="false">تحلیل</button>
+    <button class="filter" data-filter="فناوری" aria-pressed="false">فناوری</button>
+    <button class="filter" data-filter="saved" aria-pressed="false">☆ منتخب من</button>
+   </div>
+  </div>
+
+  <div id="resultCount" class="note" aria-live="polite" style="margin-bottom:15px"></div>
+  <div class="grid" id="articles"></div>
+  <div class="empty" id="empty" hidden>
+   <strong>مطلبی پیدا نشد.</strong>
+   <p>عبارت دیگری را جست‌وجو کنید یا فیلترها را تغییر دهید.</p>
+   <button class="btn" id="reset">نمایش همه مطالب</button>
+  </div>
+ </section>
+
+ <section id="voices">
+  <div class="section-head">
+   <div>
+    <div class="eyebrow">فراتر از متن</div>
+    <h2>صداها و دیدگاه‌ها</h2>
+    <p>روایت تجربه‌های حرفه‌ای و گفت‌وگو درباره آینده علوم مکانی</p>
+   </div>
+  </div>
+  <div class="feature-row">
+   <div class="podcast">
+    <div class="eyebrow">◉ &nbsp; پادکست مکان‌کست</div>
+    <h3>جهان از نگاه یک تحلیلگر مکانی</h3>
+    <p>در نخستین قسمت پیشنهادی، درباره تفاوت مشاهده یک نقشه و تحلیل روابط مکانی صحبت خواهیم کرد.</p>
+    <div class="wave" id="wave" aria-hidden="true"></div>
+    <div id="audioBox">
+     <button class="btn gold" disabled>به‌زودی منتشر می‌شود</button>
+    </div>
+    <p class="note">قسمت صفر | معرفی مجموعه صوتی مکان‌نامه</p>
+   </div>
+
+   <div class="editorial">
+    <div class="eyebrow">پرونده گفت‌وگو</div>
+    <h3>آینده شغلی متخصصان GIS چگونه خواهد بود؟</h3>
+    <p>محور پیشنهادی گفت‌وگوی تحریریه با متخصصان دانشگاهی و صنعتی درباره مهارت‌های برنامه‌نویسی، تحلیل داده، وب‌جی‌آی‌اس و فرصت‌های شغلی.</p>
+    <div class="tags">
+     <span>مسیر شغلی</span>
+     <span>دانشگاه و صنعت</span>
+     <span>تجربه حرفه‌ای</span>
+    </div>
+    <p class="note">این پرونده در مرحله طراحی است و مصاحبه‌ای هنوز منتشر نشده است.</p>
+    <button class="btn" id="interviewBtn">مشاهده محورهای گفت‌وگو</button>
+   </div>
+  </div>
+ </section>
+
+ <section id="learning">
+  <div class="section-head">
+   <div>
+    <div class="eyebrow">آکادمی مکان‌نامه</div>
+    <h2>مسیرهای یادگیری</h2>
+    <p>مسیر پیشنهادی خود را متناسب با سطح دانش و علاقه انتخاب کنید.</p>
+   </div>
+  </div>
+  <div class="resources">
+   <article class="resource">
+    <b>۰۱</b>
+    <h3>مبانی GIS و نقشه‌نگاری</h3>
+    <p>شناخت مدل‌های داده، سیستم مختصات، لایه‌های مکانی، جدول توصیفی و اصول طراحی نقشه.</p>
+    <div class="tags"><span>مقدماتی</span><span>QGIS</span></div>
+    <br>
+    <button class="read-btn" data-path="0">مشاهده سرفصل‌ها ←</button>
+   </article>
+   <article class="resource">
+    <b>۰۲</b>
+    <h3>سنجش از دور و پردازش تصویر</h3>
+    <p>آشنایی با تصاویر ماهواره‌ای، باندهای طیفی، شاخص‌های پوشش گیاهی و طبقه‌بندی تصاویر.</p>
+    <div class="tags"><span>متوسط</span><span>Remote Sensing</span></div>
+    <br>
+    <button class="read-btn" data-path="1">مشاهده سرفصل‌ها ←</button>
+   </article>
+   <article class="resource">
+    <b>۰۳</b>
+    <h3>برنامه‌نویسی و علم داده مکانی</h3>
+    <p>یادگیری تحلیل مکانی با پایتون، مدیریت پایگاه داده‌های مکانی و توسعه نقشه‌های تحت وب.</p>
+    <div class="tags"><span>پیشرفته</span><span>Python</span><span>PostGIS</span></div>
+    <br>
+    <button class="read-btn" data-path="2">مشاهده سرفصل‌ها ←</button>
+   </article>
+  </div>
+ </section>
+
+ <section id="archive">
+  <div class="section-head">
+   <div>
+    <div class="eyebrow">کتابخانه دیجیتال</div>
+    <h2>آرشیو ماهنامه</h2>
+    <p>دسترسی به شماره‌ها و پرونده‌های موضوعی مجله</p>
+   </div>
+  </div>
+  <div class="archive">
+   <div class="cover">
+    <strong>مکان‌نامه</strong>
+    <small>ماهنامه فناوری اطلاعات مکانی</small>
+    <p>آینده جهان در آینه داده‌های مکانی</p>
+    <small>شماره صفر</small>
+   </div>
+   <div>
+    <div class="eyebrow">شماره صفر | نسخه آزمایشی</div>
+    <h3>آینده جهان در آینه داده‌های مکانی</h3>
+    <p>در این شماره نمونه، از مبانی سیستم اطلاعات مکانی شروع می‌کنیم و به کاربردهای سنجش از دور، هوش مصنوعی مکانی و زیرساخت‌های داده مکانی می‌رسیم.</p>
+    <div class="tags">
+     <span>نسخه دیجیتال</span>
+     <span>مطالعه رایگان</span>
+     <span>زبان فارسی</span>
+    </div>
+    <br>
+    <button class="btn" id="issueBtn">مطالعه فهرست شماره</button>
+    <p class="note">نسخه PDF پس از آماده‌سازی فایل صفحه‌آرایی‌شده قابل انتشار خواهد بود.</p>
+   </div>
+  </div>
+ </section>
+
+ <section class="newsletter" id="newsletter">
+  <div>
+   <div class="eyebrow">ارتباط مستقیم با تحریریه</div>
+   <h2>جهان مکانی، در صندوق ورودی شما</h2>
+   <p>برای دریافت گزیده مقاله‌ها، آموزش‌ها، اطلاعیه انتشار شماره جدید و مطالب تخصصی، عضو خبرنامه مکان‌نامه شوید.</p>
+  </div>
+  <form id="newsletterForm">
+   <label for="email">نشانی پست الکترونیکی</label>
+   <div class="input-row">
+    <input id="email" name="email" type="email" autocomplete="email" placeholder="name@example.com" required>
+    <button class="btn" type="submit">عضویت در خبرنامه</button>
+   </div>
+   <p id="newsStatus" role="status">نسخه نمایشی است؛ در حال حاضر ایمیل شما ارسال یا ذخیره نمی‌شود.</p>
+  </form>
+ </section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="footer-grid">
+   <div>
+    <div class="brand">
+     <span class="mark">◎</span>
+     <span><strong>مکان‌نامه</strong><small>ماهنامه فناوری اطلاعات مکانی</small></span>
+    </div>
+    <p>رسانه‌ای تخصصی برای گسترش دانش سیستم اطلاعات مکانی، سنجش از دور، نقشه‌برداری و فناوری‌های نوین جغرافیایی، با تمرکز بر محتوای علمی و آموزشی فارسی.</p>
+    <p dir="ltr" style="text-align:right;font-size:10px;letter-spacing:1px">
+     GEOSPATIAL INFORMATION TECHNOLOGY MAGAZINE
+    </p>
+   </div>
+   <div>
+    <h3>دسترسی سریع</h3>
+    <a href="#library">مقالات و تحلیل‌ها</a>
+    <a href="#learning">آکادمی آموزشی</a>
+    <a href="#voices">پادکست و مصاحبه</a>
+    <a href="#archive">آرشیو شماره‌ها</a>
+    <a href="#newsletter">خبرنامه</a>
+   </div>
+   <div>
+    <h3>درباره مجله</h3>
+    <a href="#about" data-info="about">معرفی مکان‌نامه</a>
+    <a href="#authors" data-info="authors">راهنمای ارسال مقاله</a>
+    <a href="#policy" data-info="policy">سیاست تحریریه</a>
+    <a href="#privacy" data-info="privacy">حریم خصوصی</a>
+    <a href="#contact" data-info="contact">ارتباط با تحریریه</a>
+   </div>
+  </div>
+  <div class="footer-bottom">
+   <span>© مکان‌نامه | ماهنامه فناوری اطلاعات مکانی</span>
+   <span>طراحی‌شده برای جامعه علوم و فناوری‌های مکانی</span>
+   <a href="#main" style="margin:0">بازگشت به بالا ↑</a>
+  </div>
+ </div>
+</footer>
+
+<dialog id="reader" aria-labelledby="readerTitle">
+ <div class="dialog-top">
+  <span class="eyebrow" id="readerCategory">مکان‌نامه</span>
+  <button class="icon-btn" id="closeReader" aria-label="بستن پنجره">✕</button>
+ </div>
+ <div class="article-content">
+  <h2 id="readerTitle"></h2>
+  <div id="readerBody"></div>
+  <div class="dialog-actions">
+   <button class="btn" id="shareBtn">اشتراک‌گذاری</button>
+   <button class="icon-btn" id="printBtn">چاپ مطلب</button>
+  </div>
+ </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+"use strict";
+
+/* ==========================================
+   تنظیمات اصلی ماهنامه
+   ========================================== */
+
+const CONFIG = {
+ magazineName: "مکان‌نامه",
+ issue: "شماره صفر",
+ contactEmail: "",
+ podcastFile: "",
+ newsletterEndpoint: ""
+};
+
+/* ==========================================
+   بانک محتوای مجله
+   برای افزودن مقاله جدید یک شیء مشابه اضافه کنید.
+   شناسه هر مطلب باید منحصربه‌فرد باشد.
+   ========================================== */
+
+const posts = [
+{
+ id:1,
+ type:"مقاله",
+ topic:"مبانی GIS",
+ title:"سیستم اطلاعات مکانی چیست و چگونه جهان را بهتر می‌شناسیم؟",
+ summary:"آشنایی با ساختار GIS، انواع داده‌های جغرافیایی و نقش تحلیل مکانی در تصمیم‌گیری.",
+ art:"GIS",
+ color:"#205949",
+ keywords:"سیستم اطلاعات جغرافیایی مکان نقشه لایه تحلیل داده",
+ sections:[
+  ["از نقشه تا سیستم اطلاعات مکانی",
+  "سیستم اطلاعات مکانی یا GIS مجموعه‌ای از داده‌ها، نرم‌افزارها، سخت‌افزارها، روش‌ها و نیروی انسانی است که برای گردآوری، مدیریت، تحلیل و نمایش اطلاعات دارای موقعیت جغرافیایی به کار می‌رود."],
+  ["تفاوت نقشه با GIS",
+  "نقشه می‌تواند نمایش بصری یک پدیده باشد. در GIS علاوه بر نمایش، امکان بررسی روابط میان پدیده‌ها، اجرای پرس‌وجو و ترکیب لایه‌های مختلف نیز فراهم می‌شود."],
+  ["دو مدل اصلی داده",
+  "در مدل برداری، عوارض جغرافیایی با نقطه، خط و چندضلعی نمایش داده می‌شوند. در مدل رستری، سطح زمین به شبکه‌ای از سلول‌ها تقسیم می‌شود که هر سلول یک یا چند مقدار دارد."],
+  ["یک مثال کاربردی",
+  "برای بررسی دسترسی شهروندان به مراکز درمانی می‌توان موقعیت مراکز، شبکه معابر، پراکندگی جمعیت و زمان سفر را تحلیل کرد. فاصله مستقیم به‌تنهایی لزوماً بیانگر زمان واقعی دسترسی نیست."],
+  ["کیفیت داده و نتیجه‌گیری",
+  "اعتبار تحلیل به عواملی مانند دقت موقعیت، زمان برداشت، کامل بودن داده‌ها و تناسب مقیاس با مسئله وابسته است. ثبت این ویژگی‌ها در فراداده از اجزای مهم یک پروژه حرفه‌ای است."]
+ ]
+},
+{
+ id:2,
+ type:"آموزش",
+ topic:"نرم‌افزار QGIS",
+ title:"ساخت نخستین پروژه مکانی در QGIS؛ راهنمای گام‌به‌گام",
+ summary:"از ایجاد پروژه و ورود لایه‌های برداری تا نمادگذاری، برچسب‌گذاری و تهیه نقشه خروجی.",
+ art:"QGIS",
+ color:"#416346",
+ keywords:"آموزش کیوجی آی اس نقشه پروژه برداری فایل شیپ",
+ sections:[
+  ["هدف آموزش",
+  "در این تمرین، یک پروژه ساده شامل محدوده شهر، شبکه معابر و موقعیت چند مرکز خدماتی ایجاد می‌کنیم. برای تمرین می‌توانید از داده‌های نمونه یا داده‌هایی که مجوز استفاده از آن‌ها را دارید بهره ببرید."],
+  ["گام اول؛ ایجاد پروژه",
+  "پس از اجرای QGIS، از منوی Project گزینه New را انتخاب کنید. سپس پروژه را با نام مشخص در پوشه‌ای اختصاصی ذخیره کنید. بهتر است داده‌های ورودی و خروجی در پوشه‌های جداگانه نگهداری شوند."],
+  ["گام دوم؛ افزودن داده‌ها",
+  "از ابزار Data Source Manager برای افزودن لایه‌های برداری یا رستری استفاده کنید. اطلاعات هر لایه، نوع هندسه و سیستم مختصات آن را بررسی کنید."],
+  ["گام سوم؛ بررسی سیستم مختصات",
+  "سیستم مرجع مختصات پروژه را متناسب با منطقه مطالعه انتخاب کنید. برای محاسبه طول  و مساحت، یک سیستم مختصات تصویرشده مناسب انتخاب کنید و واحد اندازه‌گیری را کنترل کنید. تغییر سیستم مختصات پروژه با تبدیل دائمی مختصات داده‌ها متفاوت است."],
+  ["گام چهارم؛ نمادگذاری لایه‌ها","روی نام لایه دوبار کلیک کنید و وارد بخش Symbology شوید. برای عوارض مختلف از رنگ‌ها و نمادهای متناسب با ماهیت آن‌ها استفاده کنید. برای مثال، شبکه معابر را با خطوط و مراکز خدماتی را با نمادهای نقطه‌ای نمایش دهید."],
+  ["گام پنجم؛ برچسب‌گذاری","در قسمت Labels، فیلد مناسب برای نام‌گذاری عوارض را انتخاب کنید. اندازه و جایگاه نوشته‌ها باید به‌گونه‌ای باشد که باعث پوشاندن عوارض مهم نشود."],
+  ["گام ششم؛ تهیه خروجی نقشه","از منوی Project گزینه New Print Layout را انتخاب کنید. نقشه، عنوان، راهنما، مقیاس خطی و سایر عناصر موردنیاز را اضافه کنید و در پایان، خروجی PDF یا تصویر تهیه کنید."],
+  ["تمرین پیشنهادی","یک نقشه از پراکندگی مراکز آموزشی محله خود تهیه کنید. سپس فاصله و دسترسی آن‌ها را نسبت به مناطق مسکونی بررسی کنید و محدودیت‌های داده‌های مورداستفاده را بنویسید."]
+ ]
+},
+{
+ id:3,
+ type:"تحلیل",
+ topic:"هوش مصنوعی مکانی",
+ title:"GeoAI؛ نقطه تلاقی هوش مصنوعی و علوم اطلاعات مکانی",
+ summary:"بررسی فرصت‌ها، کاربردها و چالش‌های استفاده از یادگیری ماشین در تحلیل داده‌های جغرافیایی.",
+ art:"GeoAI",
+ color:"#304b68",
+ keywords:"هوش مصنوعی یادگیری ماشین یادگیری عمیق شبکه عصبی GeoAI",
+ sections:[
+  ["هوش مصنوعی مکانی چیست؟","هوش مصنوعی مکانی به استفاده از روش‌های هوش مصنوعی برای تحلیل داده‌هایی گفته می‌شود که در آن‌ها مکان، فاصله، همسایگی و روابط جغرافیایی اهمیت دارند."],
+  ["کاربرد در تصاویر ماهواره‌ای","شبکه‌های عصبی و سایر الگوریتم‌های یادگیری ماشین می‌توانند در شناسایی پوشش زمین، استخراج ساختمان‌ها، تشخیص تغییرات محیطی و طبقه‌بندی تصاویر نقش داشته باشند."],
+  ["کاربرد در برنامه‌ریزی شهری","مدل‌های مکانی می‌توانند به بررسی الگوهای رشد شهر، تحلیل توزیع خدمات، مطالعه تغییرات کاربری زمین و تخمین برخی شاخص‌های محیطی کمک کنند."],
+  ["چالش خودهمبستگی مکانی","داده‌های نزدیک به یکدیگر ممکن است دارای ویژگی‌های مشابه باشند. به همین دلیل، تقسیم تصادفی داده‌ها به مجموعه آموزش و آزمون گاهی تصویری خوش‌بینانه از عملکرد مدل ارائه می‌دهد."],
+  ["اعتبارسنجی مکانی","یکی از راهکارها، استفاده از روش‌های اعتبارسنجی مبتنی بر بلوک‌های مکانی است. انتخاب روش مناسب باید متناسب با هدف مدل، مقیاس مطالعه و نحوه استفاده از نتایج انجام شود."],
+  ["آینده متخصص GIS","دانش تفسیر جغرافیایی، طراحی مسئله، شناخت کیفیت داده و ارزیابی نتایج همچنان اهمیت دارد. استفاده از هوش مصنوعی، نیاز به درک علمی مسئله مکانی را از بین نمی‌برد."]
+ ]
+},
+{
+ id:4,
+ type:"آموزش",
+ topic:"سنجش از دور",
+ title:"شاخص NDVI چیست؟ آموزش تحلیل پوشش گیاهی با تصاویر ماهواره‌ای",
+ summary:"مبانی شاخص تفاضلی نرمال‌شده پوشش گیاهی، نحوه محاسبه و تفسیر صحیح نتایج.",
+ art:"NDVI",
+ color:"#486b38",
+ keywords:"پوشش گیاهی ماهواره لندست سنتینل NDVI سنجش از دور کشاورزی",
+ sections:[
+  ["آشنایی با NDVI","شاخص NDVI یکی از شاخص‌های متداول سنجش از دور برای مطالعه ویژگی‌های پوشش گیاهی است. این شاخص از تفاوت رفتار طیفی گیاهان در محدوده قرمز و مادون‌قرمز نزدیک استفاده می‌کند."],
+  ["فرمول محاسبه","NDVI = (NIR − RED) / (NIR + RED)"],
+  ["معرفی مؤلفه‌ها","NIR نشان‌دهنده بازتاب در باند مادون‌قرمز نزدیک و RED نشان‌دهنده بازتاب در باند قرمز است. هنگام محاسبه باید مراقب مقادیر نامعتبر و صفر شدن مخرج کسر باشید."],
+  ["انتخاب باندهای مناسب","در تصاویر Sentinel-2 معمولاً از باند B8 برای مادون‌قرمز نزدیک و B4 برای قرمز استفاده می‌شود. در تصاویر Landsat 8 و Landsat 9 به‌ترتیب باندهای ۵ و ۴ کاربرد دارند."],
+  ["محاسبه در QGIS","پس از آماده‌سازی تصاویر و بررسی مقیاس مقادیر بازتاب، ابزار Raster Calculator را باز کنید. نام باندهای متناظر را در فرمول قرار دهید و مسیر ذخیره‌سازی خروجی را مشخص کنید."],
+  ["تفسیر نتایج","مقادیر شاخص در حالت معمول با بازتاب‌های غیرمنفی بین منفی یک تا مثبت یک قرار می‌گیرند. مقادیر مثبت بالاتر غالباً با پوشش گیاهی فعال‌تر ارتباط دارند؛ اما تفسیر دقیق به منطقه، فصل، نوع پوشش و شرایط تصویر وابسته است."],
+  ["نکات کنترل کیفیت","ابر، سایه ابر، برف، شرایط جوی و اختلاف تاریخ برداشت می‌توانند بر نتیجه تأثیر بگذارند. پیش از مقایسه تصاویر زمانی، کیفیت و قابلیت مقایسه آن‌ها را بررسی کنید."]
+ ]
+},
+{
+ id:5,
+ type:"فناوری",
+ topic:"Web GIS",
+ title:"وب‌جی‌آی‌اس چگونه نقشه‌ها را به خدمات آنلاین تبدیل می‌کند؟",
+ summary:"معرفی معماری سامانه‌های اطلاعات مکانی تحت وب و اجزای تشکیل‌دهنده یک نقشه تعاملی.",
+ art:"WebGIS",
+ color:"#26566a",
+ keywords:"وب جی آی اس نقشه آنلاین پایگاه داده سرور Leaflet OpenLayers",
+ sections:[
+  ["از نرم‌افزار دسکتاپ تا مرورگر","در سامانه‌های GIS تحت وب، کاربران می‌توانند از طریق مرورگر به نقشه‌ها و اطلاعات مکانی دسترسی پیدا کنند. بسته به طراحی سامانه، امکان جست‌وجو، نمایش، ویرایش یا تحلیل نیز وجود دارد."],
+  ["لایه رابط کاربری","این بخش وظیفه نمایش نقشه، مدیریت لایه‌ها، دریافت ورودی کاربر و ارائه اطلاعات توصیفی را بر عهده دارد. کتابخانه‌هایی مانند Leaflet و OpenLayers برای توسعه چنین رابط‌هایی کاربرد دارند."],
+  ["لایه خدمات مکانی","خدمات مکانی می‌توانند وظیفه ارائه نقشه، عوارض برداری یا نتایج تحلیل را بر عهده بگیرند. نوع خدمت باید بر اساس حجم داده و نیاز کاربران انتخاب شود."],
+  ["لایه پایگاه داده","پایگاه داده مکانی امکان ذخیره و بازیابی هندسه‌ها و اطلاعات توصیفی را فراهم می‌کند. PostgreSQL همراه با افزونه PostGIS یکی از گزینه‌های شناخته‌شده در این زمینه است."],
+  ["اهمیت تجربه کاربری","سادگی ابزارها، خوانایی نقشه، نمایش مناسب در تلفن همراه، سرعت بارگذاری و توضیح روشن داده‌ها از ویژگی‌های مهم یک سامانه نقشه‌محور هستند."],
+  ["پروژه پیشنهادی","یک نقشه معرفی جاذبه‌های طبیعی منطقه خود طراحی کنید. برای هر نقطه، عنوان، توضیح، تصویر مجاز و اطلاعات تکمیلی در نظر بگیرید و قابلیت فیلتر موضوعی را به آن اضافه کنید."]
+ ]
+},
+{
+ id:6,
+ type:"مقاله",
+ topic:"پایگاه داده مکانی",
+ title:"PostGIS؛ مدیریت و تحلیل حرفه‌ای داده‌های مکانی",
+ summary:"آشنایی با قابلیت‌های پایگاه داده مکانی، انواع هندسه و نقش شاخص‌های فضایی در افزایش کارایی.",
+ art:"PostGIS",
+ color:"#38516b",
+ keywords:"پست جی آی اس دیتابیس پایگاه داده PostgreSQL SQL هندسه",
+ sections:[
+  ["چرا پایگاه داده مکانی؟","مدیریت مجموعه‌های بزرگ داده‌های مکانی با فایل‌های پراکنده می‌تواند دشوار باشد. پایگاه داده امکان سازمان‌دهی، نگهداری ساختارمند، کنترل دسترسی و اجرای پرس‌وجوهای مکانی را فراهم می‌کند."],
+  ["آشنایی با PostGIS","PostGIS افزونه‌ای برای PostgreSQL است که قابلیت ذخیره‌سازی، پردازش و جست‌وجوی اطلاعات مکانی را به این سامانه مدیریت پایگاه داده اضافه می‌کند."],
+  ["انواع داده هندسی","نقطه، خط، چندضلعی و مجموعه‌های چندبخشی از انواع متداول هندسه هستند. انتخاب نوع هندسه به ماهیت عارضه و هدف پروژه وابسته است."],
+  ["پرس‌وجوهای مکانی","در یک پایگاه داده مکانی می‌توان بررسی کرد که کدام نقاط داخل یک محدوده قرار دارند، چه عوارضی یکدیگر را قطع می‌کنند و فاصله میان دو عارضه چقدر است."],
+  ["شاخص مکانی","شاخص‌های مکانی می‌توانند تعداد عوارضی را که برای پاسخ به یک پرس‌وجو نیازمند بررسی دقیق هستند کاهش دهند. میزان بهبود عملکرد به ساختار داده، نوع پرس‌وجو و تنظیمات پایگاه داده وابسته است."],
+  ["کنترل کیفیت هندسه","هندسه‌های نامعتبر، سیستم مختصات نادرست و داده‌های تکراری می‌توانند نتایج تحلیل را تحت تأثیر قرار دهند. کنترل کیفیت باید بخشی از فرایند ورود و نگهداری اطلاعات باشد."]
+ ]
+},
+{
+ id:7,
+ type:"تحلیل",
+ topic:"شهر هوشمند",
+ title:"نقش داده‌های مکانی در توسعه شهرهای هوشمند",
+ summary:"چگونه تحلیل جغرافیایی می‌تواند به مدیریت خدمات شهری، حمل‌ونقل و محیط‌زیست کمک کند؟",
+ art:"CITY",
+ color:"#755b3d",
+ keywords:"شهر هوشمند مدیریت شهری حمل و نقل برنامه ریزی شهری",
+ sections:[
+  ["شهر به‌عنوان یک سیستم مکانی","فعالیت‌های شهری در مکان و زمان مشخصی رخ می‌دهند. شبکه معابر، کاربری زمین، جمعیت، زیرساخت‌ها و خدمات شهری همگی دارای روابط مکانی هستند."],
+  ["تحلیل دسترسی به خدمات","با ترکیب اطلاعات جمعیت و شبکه حمل‌ونقل می‌توان وضعیت دسترسی به مراکز آموزشی، درمانی، فضاهای سبز و سایر خدمات شهری را مطالعه کرد."],
+  ["مدیریت حمل‌ونقل","داده‌های مربوط به مسیرها، زمان سفر و حجم تردد می‌توانند برای شناخت الگوهای جابه‌جایی و ارزیابی سناریوهای مختلف مورد استفاده قرار گیرند."],
+  ["پایش محیط‌زیست شهری","تصاویر ماهواره‌ای و داده‌های حسگرها می‌توانند برای مطالعه دمای سطح زمین، تغییرات فضای سبز و برخی شاخص‌های محیطی به کار گرفته شوند."],
+  ["حریم خصوصی شهروندان","داده‌های مکانی افراد ممکن است اطلاعات حساسی درباره آن‌ها آشکار کنند. استفاده از داده‌های تجمیع‌شده، محدود کردن دسترسی و رعایت اصول حفاظت از اطلاعات اهمیت زیادی دارد."],
+  ["از داده تا تصمیم","داشتن داده فراوان به‌تنهایی کافی نیست. تعریف مسئله، سنجش کیفیت داده، انتخاب روش مناسب و ارائه نتایج قابل‌فهم برای تصمیم‌گیرندگان ضروری است."]
+ ]
+},
+{
+ id:8,
+ type:"آموزش",
+ topic:"کارتوگرافی",
+ title:"اصول طراحی نقشه‌های حرفه‌ای و خوانا",
+ summary:"انتخاب رنگ، نشانه‌ها، مقیاس، سلسله‌مراتب بصری و عناصر ضروری در طراحی نقشه.",
+ art:"MAP",
+ color:"#754c46",
+ keywords:"کارتوگرافی نقشه نگاری رنگ طراحی نقشه مقیاس راهنما",
+ sections:[
+  ["هدف نقشه را مشخص کنید","پیش از شروع طراحی، مشخص کنید نقشه برای چه افرادی و با چه هدفی ساخته می‌شود. نقشه آموزشی، نقشه تحلیلی و نقشه راهنمای گردشگری نیازهای یکسانی ندارند."],
+  ["سلسله‌مراتب بصری","مهم‌ترین اطلاعات نقشه باید زودتر از سایر عناصر دیده شوند. اندازه، رنگ، وزن خطوط و میزان تضاد می‌توانند توجه مخاطب را هدایت کنند."],
+  ["انتخاب رنگ","برای داده‌های ترتیبی معمولاً طیف‌های ترتیبی مناسب‌اند. برای نمایش گروه‌های مستقل می‌توان از رنگ‌های کیفی استفاده کرد. در داده‌هایی که یک مقدار مرکزی مهم دارند، طیف واگرا ممکن است مناسب‌تر باشد."],
+  ["خوانایی برچسب‌ها","برچسب‌ها باید اندازه کافی داشته باشند و تا حد امکان یکدیگر یا عناصر اصلی نقشه را نپوشانند. استفاده از حاشیه ظریف برای نوشته‌ها می‌تواند خوانایی را افزایش دهد."],
+  ["عناصر تکمیلی","عنوان، راهنما، مقیاس، جهت شمال در صورت نیاز، منبع داده، تاریخ تهیه و اطلاعات سیستم مختصات از عناصر قابل بررسی در طراحی نقشه هستند."],
+  ["ارزیابی نهایی","نقشه را در اندازه واقعی انتشار بررسی کنید. امکان خواندن نوشته‌ها، تشخیص رنگ‌ها و درک پیام اصلی را با چند مخاطب آزمایش کنید."]
+ ]
+},
+{
+ id:9,
+ type:"فناوری",
+ topic:"فتوگرامتری",
+ title:"فتوگرامتری پهپادی؛ از تصاویر هوایی تا مدل سه‌بعدی",
+ summary:"معرفی مراحل کلی تولید ارتوفتو، ابر نقاط و مدل‌های رقومی سطح از تصاویر هم‌پوشان.",
+ art:"UAV",
+ color:"#625273",
+ keywords:"پهپاد فتوگرامتری مدل سه بعدی نقشه برداری ارتوفتو ابر نقاط",
+ sections:[
+  ["فتوگرامتری چیست؟","فتوگرامتری مجموعه‌ای از روش‌ها برای استخراج اطلاعات هندسی و مکانی از تصاویر است. تصاویر دارای هم‌پوشانی می‌توانند برای بازسازی شکل سه‌بعدی عوارض استفاده شوند."],
+  ["برنامه‌ریزی پروژه","هدف پروژه، دقت موردنیاز، مشخصات دوربین، شرایط محیطی و محدودیت‌های قانونی پرواز باید پیش از برداشت بررسی شوند."],
+  ["پردازش تصاویر","در فرایند پردازش، نقاط متناظر میان تصاویر شناسایی می‌شوند و موقعیت نسبی دوربین‌ها و ساختار سه‌بعدی صحنه برآورد می‌شود."],
+  ["محصولات خروجی","ابر نقاط، مدل سه‌بعدی، ارتوفتو و مدل رقومی سطح از محصولات متداول پروژه‌های فتوگرامتری هستند. هر محصول برای کاربردهای مشخصی مناسب است."],
+  ["تفاوت DSM و DTM","مدل رقومی سطح یا DSM می‌تواند ارتفاع ساختمان‌ها، درختان و سایر عوارض سطحی را شامل شود. مدل رقومی زمین یا DTM معمولاً نمایانگر سطح زمین پس از حذف عوارض غیرزمینی است."],
+  ["کنترل دقت","برای ارزیابی مستقل نتایج باید از نقاط کنترل و بررسی مناسب استفاده شود. وضوح بالای تصویر لزوماً به معنای دقت بالای موقعیت جغرافیایی نیست."]
+ ]
+}
+];
+
+/* ==========================================
+   مسیرهای آموزشی آکادمی مکان‌نامه
+   ========================================== */
+
+const paths = [
+{
+ title:"مسیر یادگیری مبانی GIS و نقشه‌نگاری",
+ category:"آکادمی مکان‌نامه | سطح مقدماتی",
+ sections:[
+  ["مرحله اول؛ مفاهیم پایه","شناخت داده‌های مکانی و توصیفی، مدل‌های برداری و رستری، مقیاس و دقت داده‌ها."],
+  ["مرحله دوم؛ مبانی سیستم مختصات","آشنایی با مختصات جغرافیایی، سیستم‌های تصویر، تبدیل مختصات و انتخاب سیستم مناسب برای پروژه."],
+  ["مرحله سوم؛ کار با QGIS","ایجاد پروژه، ورود داده، مدیریت لایه‌ها، ویرایش هندسه و کار با جدول اطلاعات توصیفی."],
+  ["مرحله چهارم؛ تحلیل مکانی","آشنایی با ابزارهای Buffer، Clip، Intersect، Dissolve و Spatial Join."],
+  ["مرحله پنجم؛ طراحی نقشه","نمادگذاری، برچسب‌گذاری، طراحی راهنما، انتخاب رنگ و تهیه خروجی مناسب برای چاپ و انتشار دیجیتال."],
+  ["پروژه پایانی","تهیه نقشه پراکندگی خدمات عمومی یک محدوده شهری و تحلیل وضعیت دسترسی محله‌ها به این خدمات."],
+  ["زمان پیشنهادی مطالعه","۶ تا ۸ هفته، همراه با تمرین عملی. مدت واقعی یادگیری به تجربه قبلی و میزان تمرین بستگی دارد."]
+ ]
+},
+{
+ title:"مسیر یادگیری سنجش از دور",
+ category:"آکادمی مکان‌نامه | سطح متوسط",
+ sections:[
+  ["مرحله اول؛ فیزیک سنجش از دور","طیف الکترومغناطیسی، رفتار طیفی عوارض و نحوه تعامل انرژی با سطح زمین."],
+  ["مرحله دوم؛ آشنایی با سنجنده‌ها","شناخت تصاویر اپتیکی و راداری و مفاهیم تفکیک مکانی، زمانی، طیفی و رادیومتریک."],
+  ["مرحله سوم؛ آماده‌سازی تصاویر","بررسی فراداده، کیفیت تصویر، تصحیحات موردنیاز و شناسایی ابر و سایه."],
+  ["مرحله چهارم؛ پردازش طیفی","ترکیب باندها، ساخت تصاویر رنگی کاذب و محاسبه شاخص‌هایی مانند NDVI و NDWI."],
+  ["مرحله پنجم؛ طبقه‌بندی","آشنایی با طبقه‌بندی نظارت‌شده و نظارت‌نشده، انتخاب نمونه و ارزیابی دقت."],
+  ["مرحله ششم؛ تحلیل زمانی","مقایسه تصاویر چندزمانه و بررسی تغییرات پوشش زمین با توجه به شرایط فصلی و کیفیت داده‌ها."],
+  ["پروژه پایانی","تحلیل تغییرات پوشش گیاهی یک منطقه در چند دوره زمانی و تهیه گزارش روش‌شناسی و محدودیت‌های نتایج."],
+  ["زمان پیشنهادی مطالعه","۸ تا ۱۲ هفته، همراه با پردازش تصاویر نمونه و مستندسازی نتایج."]
+ ]
+},
+{
+ title:"مسیر یادگیری برنامه‌نویسی و علم داده مکانی",
+ category:"آکادمی مکان‌نامه | سطح پیشرفته",
+ sections:[
+  ["مرحله اول؛ مبانی Python","متغیرها، ساختارهای داده، شرط‌ها، حلقه‌ها، توابع، مدیریت فایل‌ها و محیط‌های مجازی."],
+  ["مرحله دوم؛ تحلیل داده","کار با کتابخانه‌های NumPy و Pandas، پاک‌سازی داده‌ها و نمایش آماری اطلاعات."],
+  ["مرحله سوم؛ پردازش هندسه","آشنایی با GeoPandas و Shapely، خواندن داده‌های برداری و اجرای عملیات هندسی."],
+  ["مرحله چهارم؛ داده‌های رستری","آشنایی با Rasterio، خواندن تصاویر، مدیریت باندها و اجرای محاسبات رستری."],
+  ["مرحله پنجم؛ پایگاه داده مکانی","یادگیری مبانی SQL، مدیریت جداول مکانی و اجرای پرس‌وجوهای تحلیلی در PostGIS."],
+  ["مرحله ششم؛ توسعه نقشه وب","مبانی HTML، CSS و JavaScript و نمایش داده‌های مکانی با کتابخانه‌های نقشه تعاملی."],
+  ["مرحله هفتم؛ علم داده مکانی","آشنایی با آمار فضایی، خودهمبستگی مکانی، یادگیری ماشین و اعتبارسنجی مدل‌های جغرافیایی."],
+  ["پروژه پایانی","طراحی یک سامانه تحلیلی شامل آماده‌سازی داده، پردازش مکانی، ذخیره نتایج و نمایش آن‌ها روی نقشه تعاملی."],
+  ["زمان پیشنهادی مطالعه","۱۲ تا ۲۰ هفته، متناسب با دانش قبلی برنامه‌نویسی و سطح پیچیدگی پروژه."]
+ ]
+}
+];
+
+/* ==========================================
+   محتوای صفحات ثابت مجله
+   ========================================== */
+
+const infoPages = {
+ about:{
+  title:"درباره مکان‌نامه",
+  category:"معرفی ماهنامه",
+  sections:[
+   ["هویت مجله","مکان‌نامه با عنوان کامل ماهنامه فناوری اطلاعات مکانی (سیستم اطلاعات مکانی)، بستری فارسی برای انتشار محتوای علمی، آموزشی و حرفه‌ای در حوزه علوم و فناوری‌های مکانی است."],
+   ["چشم‌انداز","تبدیل‌شدن به مرجعی فارسی و قابل اعتماد برای دانشجویان، پژوهشگران، مدرسان، متخصصان و علاقه‌مندان به فناوری اطلاعات مکانی."],
+   ["مأموریت","کمک به انتقال دانش، توسعه مهارت‌های کاربردی، معرفی تجربه‌های حرفه‌ای و ایجاد ارتباط سازنده میان دانشگاه، صنعت و جامعه تخصصی."],
+   ["حوزه‌های فعالیت","سیستم اطلاعات مکانی، سنجش از دور، نقشه‌برداری، ژئودزی، فتوگرامتری، کارتوگرافی، هوش مصنوعی مکانی، پایگاه داده مکانی و توسعه سامانه‌های نقشه‌محور."],
+   ["مخاطبان","دانشجویان، پژوهشگران، مهندسان، برنامه‌ریزان شهری، متخصصان محیط‌زیست، توسعه‌دهندگان نرم‌افزار و تمامی علاقه‌مندان به تحلیل فضایی."],
+   ["وضعیت انتشار","این نسخه، نمونه اولیه و نمایشی مجله است. اطلاعات صاحب‌امتیاز، مدیرمسئول، سردبیر و اعضای تحریریه پس از تعیین رسمی درج خواهد شد."]
+  ]
+ },
+ authors:{
+  title:"راهنمای نگارش و ارسال مقاله",
+  category:"همکاری با تحریریه",
+  sections:[
+   ["موضوعات قابل پذیرش","مقاله‌های آموزشی، یادداشت‌های تخصصی، مطالعات موردی، معرفی نرم‌افزار، گزارش تجربه، بررسی روش‌های تحلیل مکانی و مطالب مروری مرتبط با حوزه فعالیت مجله."],
+   ["ساختار پیشنهادی مقاله","عنوان روشن، چکیده، واژگان کلیدی، مقدمه، بخش‌های اصلی، نتیجه‌گیری، منابع و معرفی کوتاه نویسنده."],
+   ["حجم پیشنهادی","برای مطالب کوتاه ۶۰۰ تا ۱۲۰۰ کلمه و برای مقالات تخصصی ۱۵۰۰ تا ۳۵۰۰ کلمه پیشنهاد می‌شود."],
+   ["تصاویر و نقشه‌ها","تصاویر باید خوانا  باشند و عنوان، شماره، توضیح و منبع داشته باشند. در نقشه‌ها باید مقیاس، راهنما و سایر عناصر ضروری متناسب با کاربرد آن‌ها رعایت شود."],
+   ["شیوه ارجاع‌دهی","منابع علمی، کتاب‌ها، مستندات نرم‌افزارها و مجموعه‌داده‌های مورداستفاده باید به‌صورت دقیق معرفی شوند. استفاده از یک شیوه ارجاع‌دهی یکسان در سراسر مقاله ضروری است."],
+   ["اصالت محتوا","نویسنده باید نسبت به اصالت متن، مجوز استفاده از تصاویر و داده‌ها و صحت اطلاعات ارائه‌شده اطمینان حاصل کند."],
+   ["استفاده از هوش مصنوعی","در صورت استفاده مؤثر از ابزارهای هوش مصنوعی در تهیه مقاله، پیشنهاد می‌شود نحوه استفاده از آن‌ها به‌صورت شفاف اعلام شود. مسئولیت بررسی صحت علمی مطالب بر عهده نویسنده است."],
+   ["اطلاعات نویسنده","نام و نام خانوادگی، حوزه تخصصی، وابستگی سازمانی در صورت وجود، نشانی پست الکترونیکی و معرفی کوتاه نویسنده ارائه شود."],
+   ["فرایند بررسی","فرایند پیشنهادی شامل بررسی اولیه، ارزیابی محتوایی، ویرایش علمی و ادبی، تأیید نسخه نهایی و انتشار است."],
+   ["ارسال مقاله","نشانی رسمی دریافت مقاله پس از راه‌اندازی تحریریه در بخش ارتباط با ما اعلام خواهد شد."]
+  ]
+ },
+ policy:{
+  title:"اصول و سیاست‌های تحریریه",
+  category:"استانداردهای انتشار",
+  sections:[
+   ["دقت علمی","مطالب تخصصی باید بر پایه داده‌های معتبر، مستندات قابل بررسی و روش‌های علمی تهیه شوند."],
+   ["شفافیت منابع","منابع اطلاعات، تصاویر، نقشه‌ها و داده‌های مورداستفاده باید به‌صورت شفاف مشخص شوند."],
+   ["تفکیک خبر و تحلیل","اخبار، گزارش‌ها، دیدگاه‌های شخصی و تحلیل‌های تخصصی باید با برچسب‌های مشخص از یکدیگر تفکیک شوند."],
+   ["اصلاح اشتباهات","در صورت شناسایی خطای محتوایی، اصلاحیه باید با ذکر موضوع و تاریخ اصلاح منتشر شود."],
+   ["حقوق مؤلفان","انتشار آثار دیگران بدون رعایت حقوق مؤلف و شرایط مجوز قابل قبول نیست."],
+   ["تعارض منافع","نویسندگان و همکاران تحریریه باید هرگونه ارتباط مالی یا حرفه‌ای مؤثر بر محتوای منتشرشده را اعلام کنند."],
+   ["تبلیغات","مطالب تبلیغاتی و حمایت‌شده باید با برچسب مشخص و جدا از محتوای مستقل تحریریه منتشر شوند."],
+   ["وضعیت سند","این اصول، پیش‌نویس پیشنهادی سیاست تحریریه مکان‌نامه هستند و پیش از آغاز فعالیت رسمی باید به تأیید مسئولان مجله برسند."]
+  ]
+ },
+ privacy:{
+  title:"سیاست حفظ حریم خصوصی",
+  category:"حقوق کاربران",
+  sections:[
+   ["ذخیره‌سازی محلی","این نسخه برای ذخیره تنظیمات ظاهری و مطالب منتخب از حافظه محلی مرورگر استفاده می‌کند."],
+   ["مطالب منتخب","شناسه مطالب ذخیره‌شده در همان مرورگر نگهداری می‌شود و در این نسخه برای تحریریه ارسال نمی‌شود."],
+   ["اطلاعات خبرنامه","در نسخه نمایشی، نشانی ایمیل کاربران جمع‌آوری یا ذخیره نمی‌شود. پس از فعال‌سازی سرویس خبرنامه، سیاست پردازش اطلاعات باید متناسب با سرویس انتخابی به‌روزرسانی شود."],
+   ["حذف اطلاعات","برای حذف تنظیمات و مطالب منتخب می‌توانید داده‌های ذخیره‌شده این وب‌سایت را از تنظیمات مرورگر پاک کنید."],
+   ["میزبان وب‌سایت","میزبان وب‌سایت ممکن است اطلاعات فنی درخواست‌ها را مطابق سیاست‌های خود پردازش کند."],
+   ["ابزارهای آماری","در این نسخه هیچ ابزار تحلیل رفتار کاربر یا رهگیری تبلیغاتی تعبیه نشده است."]
+  ]
+ },
+ contact:{
+  title:"ارتباط با تحریریه",
+  category:"همکاری و ارتباط",
+  sections:[
+   ["همکاری علمی","از پژوهشگران، متخصصان و فعالان حوزه علوم مکانی برای همکاری در تهیه مطالب آموزشی و تخصصی دعوت می‌شود."],
+   ["پیشنهاد موضوع","می‌توانید موضوعات پیشنهادی خود را برای پرونده‌های ویژه، آموزش‌ها، گفت‌وگوها و پادکست‌های آینده مطرح کنید."],
+   ["همکاری سازمانی","دانشگاه‌ها، انجمن‌های علمی و مجموعه‌های تخصصی می‌توانند پیشنهادهای همکاری محتوایی خود را ارائه کنند."],
+   ["گزارش خطا","در صورت مشاهده اشتباه علمی یا فنی، عنوان مطلب و توضیح دقیق ایراد را برای تحریریه ارسال کنید."],
+   ["نشانی پست الکترونیکی","نشانی رسمی تحریریه هنوز تنظیم نشده است."]
+  ]
+ }
+};
+
+/* ==========================================
+   محتوای پرونده گفت‌وگو
+   ========================================== */
+
+const interview = {
+ title:"آینده شغلی متخصصان GIS چگونه خواهد بود؟",
+ category:"پرونده پیشنهادی گفت‌وگو",
+ sections:[
+  ["محور اول؛ مسیر ورود به بازار کار","یک دانشجوی GIS برای ورود به بازار کار، علاوه بر دانش دانشگاهی، باید چه مهارت‌هایی را کسب کند؟"],
+  ["محور دوم؛ اهمیت برنامه‌نویسی","تسلط بر Python، SQL و JavaScript تا چه اندازه در مسیر حرفه‌ای متخصصان مکانی اهمیت دارد؟"],
+  ["محور سوم؛ نرم‌افزارهای متن‌باز","فناوری‌های متن‌باز چه فرصت‌هایی برای توسعه‌دهندگان و تحلیلگران اطلاعات مکانی ایجاد می‌کنند؟"],
+  ["محور چهارم؛ هوش مصنوعی","گسترش ابزارهای هوش مصنوعی چگونه ماهیت فعالیت‌های روزمره متخصصان GIS را تغییر می‌دهد؟"],
+  ["محور پنجم؛ دانشگاه و صنعت","چگونه می‌توان فاصله میان آموزش دانشگاهی و نیازهای پروژه‌های واقعی را کاهش داد؟"],
+  ["محور ششم؛ ساخت نمونه‌کار","یک رزومه و مجموعه نمونه‌کار حرفه‌ای در زمینه تحلیل مکانی باید شامل چه پروژه‌هایی باشد؟"],
+  ["محور هفتم؛ آینده تخصص","چه حوزه‌هایی برای پژوهش، توسعه محصول و یادگیری مهارت‌های جدید ظرفیت بیشتری دارند؟"],
+  ["یادداشت تحریریه","این متن شامل پرسش‌های پیشنهادی است و پاسخ یا نقل‌قولی از شخص واقعی در آن درج نشده است."]
+ ]
+};
+
+/* ==========================================
+   توابع عمومی و مدیریت اطلاعات
+   ========================================== */
+
+const $ = selector => document.querySelector(selector);
+
+const $$ = selector => document.querySelectorAll(selector);
+
+const faNumber = value =>
+ new Intl.NumberFormat("fa-IR").format(value);
+
+function normalizeText(value){
+ return String(value || "")
+  .toLowerCase()
+  .replace(/ي/g,"ی")
+  .replace(/ك/g,"ک")
+  .replace(/[\u064B-\u065F]/g,"")
+  .replace(/[\u200c\u200d]/g," ")
+  .replace(/\s+/g," ")
+  .trim();
+}
+
+function escapeHTML(value){
+ return String(value)
+  .replace(/&/g,"&amp;")
+  .replace(/</g,"&lt;")
+  .replace(/>/g,"&gt;")
+  .replace(/"/g,"&quot;")
+  .replace(/'/g,"&#039;");
+}
+
+function readStorage(key,fallback){
+ try{
+  const value = localStorage.getItem(key);
+  return value === null ? fallback : JSON.parse(value);
+ }catch{
+  return fallback;
+ }
+}
+
+function writeStorage(key,value){
+ try{
+  localStorage.setItem(key,JSON.stringify(value));
+  return true;
+ }catch{
+  return false;
+ }
+}
+
+function readingTime(post){
+ const content = post.sections.flat().join(" ");
+ const words = content.trim().split(/\s+/).length;
+ return Math.max(1,Math.ceil(words / 180));
+}
+
+let toastTimer;
+
+function showToast(message){
+ const toast = $("#toast");
+ toast.textContent = message;
+ toast.hidden = false;
+
+ clearTimeout(toastTimer);
+
+ toastTimer = setTimeout(()=>{
+  toast.hidden = true;
+ },3500);
+}
+
+const initialSaved = readStorage("makannameh-saved",[]);
+
+let saved = new Set(
+ Array.isArray(initialSaved)
+ ? initialSaved.filter(id=>posts.some(post=>post.id===id))
+ : []
+);
+
+let activeFilter = "all";
+let currentPost = null;
+
+/* ==========================================
+   مدیریت ظاهر روشن و تاریک
+   ========================================== */
+
+function applyTheme(theme){
+ const dark = theme === "dark";
+
+ document.documentElement.dataset.theme =
+  dark ? "dark" : "light";
+
+ $("#theme").textContent = dark ? "☀" : "◐";
+
+ $("#theme").setAttribute(
+  "aria-pressed",
+  String(dark)
+ );
+
+ $("#theme").title =
+  dark ? "حالت روشن" : "حالت تاریک";
+
+ document.querySelector('meta[name="theme-color"]')
+  .setAttribute("content",dark ? "#101c1b" : "#102d2b");
+}
+
+const preferredTheme = window.matchMedia(
+ "(prefers-color-scheme: dark)"
+).matches ? "dark" : "light";
+
+applyTheme(
+ readStorage("makannameh-theme",preferredTheme)
+);
+
+$("#theme").addEventListener("click",()=>{
+ const theme =
+  document.documentElement.dataset.theme === "dark"
+  ? "light"
+  : "dark";
+
+ applyTheme(theme);
+ writeStorage("makannameh-theme",theme);
+});
+
+/* ==========================================
+   منوی نسخه موبایل
+   ========================================== */
+
+$("#menu").addEventListener("click",()=>{
+ const open = $("#navigation").classList.toggle("open");
+
+ $("#menu").setAttribute(
+  "aria-expanded",
+  String(open)
+ );
+
+ $("#menu").textContent = open ? "بستن" : "منو";
+});
+
+function closeMenu(){
+ $("#navigation").classList.remove("open");
+ $("#menu").setAttribute("aria-expanded","false");
+ $("#menu").textContent = "منو";
+}
+
+$$("#navigation a").forEach(link=>{
+ link.addEventListener("click",closeMenu);
+});
+
+document.addEventListener("keydown",event=>{
+ if(event.key === "Escape"){
+  closeMenu();
+ }
+});
+
+/* ==========================================
+   تولید کارت مقالات
+   ========================================== */
+
+function createCard(post){
+
+ const isSaved = saved.has(post.id);
+
+ return `
+ <article class="card">
+  <div
+   class="card-art"
+   style="--art:${escapeHTML(post.color)}"
+   aria-hidden="true"
+  >
+   <span class="card-type">
+    ${escapeHTML(post.type)}
+   </span>
+
+   <span class="art-title">
+    ${escapeHTML(post.art)}
+   </span>
+  </div>
+
+  <div class="card-body">
+
+   <div class="card-meta">
+    <span>${escapeHTML(post.topic)}</span>
+    <span>
+     ${faNumber(readingTime(post))} دقیقه مطالعه
+    </span>
+   </div>
+
+   <h3>
+    <button
+     class="title-button"
+     data-open="${post.id}"
+    >
+     ${escapeHTML(post.title)}
+    </button>
+   </h3>
+
+   <p>${escapeHTML(post.summary)}</p>
+
+   <div class="card-foot">
+
+    <button
+     class="read-btn"
+     data-open="${post.id}"
+    >
+     مطالعه مطلب ←
+    </button>
+
+    <button
+     class="save"
+     data-save="${post.id}"
+     aria-pressed="${isSaved}"
+     aria-label="${isSaved ? "حذف از منتخب‌ها" : "ذخیره در منتخب‌ها"}"
+    >
+     ${isSaved ? "★ ذخیره‌شده" : "☆ ذخیره"}
+    </button>
+
+   </div>
+  </div>
+ </article>
+ `;
+}
+
+/* ==========================================
+   موتور جست‌وجو و فیلتر مقالات
+   ========================================== */
+
+function renderArticles(){
+
+ const query = normalizeText($("#search").value);
+
+ const terms = query.split(" ").filter(Boolean);
+
+ const results = posts.filter(post=>{
+
+  const categoryMatches =
+   activeFilter === "all" ||
+   post.type === activeFilter ||
+   (activeFilter === "saved" && saved.has(post.id));
+
+  const searchableText = normalizeText([
+   post.title,
+   post.summary,
+   post.topic,
+   post.type,
+   post.keywords,
+   post.sections.flat().join(" ")
+  ].join(" "));
+
+  const searchMatches = terms.every(term=>
+   searchableText.includes(term)
+  );
+
+  return categoryMatches && searchMatches;
+ });
+
+ $("#articles").innerHTML =
+  results.map(createCard).join("");
+
+ $("#empty").hidden = results.length !== 0;
+
+ $("#resultCount").textContent =
+  `نمایش ${faNumber(results.length)} مطلب از ${faNumber(posts.length)} مطلب`;
+
+ const savedFilter =
+  document.querySelector('[data-filter="saved"]');
+
+ savedFilter.textContent =
+  `☆ منتخب من (${faNumber(saved.size)})`;
+
+ $$(".filter").forEach(button=>{
+  button.setAttribute(
+   "aria-pressed",
+   String(button.dataset.filter === activeFilter)
+  );
+ });
+}
+
+$("#search").addEventListener("input",renderArticles);
+
+$("#filters").addEventListener("click",event=>{
+
+ const button = event.target.closest("[data-filter]");
+
+ if(!button) return;
+
+ activeFilter = button.dataset.filter;
+
+ renderArticles();
+});
+
+$("#reset").addEventListener("click",()=>{
+ activeFilter = "all";
+ $("#search").value = "";
+ renderArticles();
+ $("#search").focus();
+});
+
+/* ==========================================
+   ذخیره مطالب مورد علاقه
+   ========================================== */
+
+function toggleSaved(id){
+
+ if(!posts.some(post=>post.id===id)) return;
+
+ let message;
+
+ if(saved.has(id)){
+  saved.delete(id);
+  message = "مطلب از منتخب‌های شما حذف شد.";
+ }else{
+  saved.add(id);
+  message = "مطلب به منتخب‌های شما اضافه شد.";
+ }
+
+ const stored = writeStorage(
+  "makannameh-saved",
+  Array.from(saved)
+ );
+
+ renderArticles();
+
+ if(!stored){
+  message = "ذخیره دائمی در این مرورگر امکان‌پذیر نیست.";
+ }
+
+ showToast(message);
+}
+
+$("#articles").addEventListener("click",event=>{
+
+ const openButton = event.target.closest("[data-open]");
+ const saveButton = event.target.closest("[data-save]");
+
+ if(openButton){
+  openArticle(Number(openButton.dataset.open));
+ }
+
+ if(saveButton){
+  const id = Number(saveButton.dataset.save);
+
+  toggleSaved(id);
+
+  const replacement =
+   document.querySelector(`[data-save="${id}"]`);
+
+  if(replacement){
+   replacement.focus();
+  }else{
+   document.querySelector('[data-filter="saved"]').focus();
+  }
+ }
+});
+
+/* ==========================================
+   نمایش مطالب و صفحات داخلی مجله
+   ========================================== */
+
+const reader = $("#reader");
+
+function buildSections(sections){
+
+ return sections.map(([heading,text])=>{
+
+  const isFormula =
+   /^[A-Za-z]+\s*=/.test(text);
+
+  return `
+   <h3>${escapeHTML(heading)}</h3>
+   <p
+    ${isFormula
+     ? 'dir="ltr" style="text-align:center;background:var(--soft);padding:15px;border-radius:10px;font-family:monospace;overflow-wrap:anywhere"'
+     : ""}
+   >
+    ${escapeHTML(text)}
+   </p>
+  `;
+ }).join("");
+}
+
+function openReader(title,category,content){
+
+ $("#readerTitle").textContent = title;
+ $("#readerCategory").textContent = category;
+ $("#readerBody").innerHTML = content;
+
+ $("#shareBtn").hidden = !currentPost;
+
+ if(!reader.open){
+  reader.showModal();
+ }
+
+ reader.scrollTop = 0;
+ $("#closeReader").focus();
+
+ document.body.style.overflow = "hidden";
+}
+
+function openArticle(id,updateURL=true){
+
+ const post = posts.find(item=>item.id===id);
+
+ if(!post) return;
+
+ currentPost = post;
+
+ const content = `
+  <div class="tags">
+   <span>${escapeHTML(post.topic)}</span>
+   <span>${escapeHTML(post.type)}</span>
+   <span>
+    ${faNumber(readingTime(post))} دقیقه مطالعه
+   </span>
+   <span>شماره صفر</span>
+  </div>
+
+  <p class="disclaimer">
+   محتوای آموزشی نمونه تحریریه مکان‌نامه؛
+   پیش از انتشار رسمی نیازمند بازبینی علمی
+   و تکمیل منابع است.
+  </p>
+
+  <p>
+   <strong>${escapeHTML(post.summary)}</strong>
+  </p>
+
+  ${buildSections(post.sections)}
+
+  <div
+   style="margin-top:28px;padding-top:20px;border-top:1px solid var(--line)"
+  >
+   <div class="eyebrow">مطالب پیشنهادی</div>
+
+   ${posts
+    .filter(item=>item.id!==post.id)
+    .sort((a,b)=>
+     Number(b.type===post.type) -
+     Number(a.type===post.type)
+    )
+    .slice(0,3)
+    .map(item=>`
+     <button
+      class="read-btn"
+      data-related="${item.id}"
+      style="display:block;text-align:right;margin-top:14px;line-height:2"
+     >
+      ${escapeHTML(item.title)} ←
+     </button>
+    `).join("")}
+  </div>
+ `;
+
+ openReader(
+  post.title,
+  `${post.type} | ${CONFIG.magazineName}`,
+  content
+ );
+
+ document.title =
+  `${post.title} | ${CONFIG.magazineName}`;
+
+ if(updateURL){
+  try{
+   history.replaceState(
+    null,
+    "",
+    `#article-${post.id}`
+   );
+  }catch{}
+ }
+}
+
+function openStaticPage(page){
+
+ currentPost = null;
+
+ openReader(
+  page.title,
+  page.category,
+  buildSections(page.sections)
+ );
+}
+
+$("#readerBody").addEventListener("click",event=>{
+
+ const button =
+  event.target.closest("[data-related]");
+
+ if(button){
+  openArticle(Number(button.dataset.related));
+ }
+});
+
+$("#closeReader").addEventListener("click",()=>{
+ reader.close();
+});
+
+reader.addEventListener("click",event=>{
+
+ const rect = reader.getBoundingClientRect();
+
+ if(
+  event.target===reader &&
+  (
+   event.clientX<rect.left ||
+   event.clientX>rect.right ||
+   event.clientY<rect.top ||
+   event.clientY>rect.bottom
+  )
+ ){
+  reader.close();
+ }
+});
+
+reader.addEventListener("close",()=>{
+
+ document.body.style.overflow = "";
+
+ document.title =
+  "مکان‌نامه | ماهنامه فناوری اطلاعات مکانی";
+
+ currentPost = null;
+
+ if(/^#article-\d+$/.test(location.hash)){
+  try{
+   history.replaceState(
+    null,
+    "",
+    location.pathname + location.search
+   );
+  }catch{}
+ }
+});
+
+/* ==========================================
+   چاپ و اشتراک‌گذاری مطالب
+   ========================================== */
+
+$("#printBtn").addEventListener("click",()=>{
+ window.print();
+});
+
+$("#shareBtn").addEventListener("click",async()=>{
+
+ if(!currentPost) return;
+
+ const originalText = $("#shareBtn").textContent;
+
+ const shareData = {
+  title:currentPost.title,
+  text:currentPost.summary,
+  url:location.href
+ };
+
+ if(location.protocol === "file:"){
+  $("#shareBtn").textContent = "ابتدا سایت را منتشر کنید";
+
+  setTimeout(()=>{
+   $("#shareBtn").textContent = originalText;
+  },3000);
+
+  return;
+ }
+
+ try{
+
+  if(navigator.share){
+   await navigator.share(shareData);
+   return;
+  }
+
+  if(navigator.clipboard){
+   await navigator.clipboard.writeText(shareData.url);
+
+   $("#shareBtn").textContent = "پیوند کپی شد ✓";
+
+   setTimeout(()=>{
+    $("#shareBtn").textContent = originalText;
+   },2500);
+
+  }else{
+   window.prompt("پیوند این مطلب:",shareData.url);
+  }
+
+ }catch(error){
+
+  if(error.name!=="AbortError"){
+   window.prompt("پیوند این مطلب:",shareData.url);
+  }
+ }
+});
+
+/* ==========================================
+   صفحات ثابت، مسیرهای آموزشی و مصاحبه
+   ========================================== */
+
+$$("[data-info]").forEach(link=>{
+
+ link.addEventListener("click",event=>{
+
+  event.preventDefault();
+
+  const key = link.dataset.info;
+  const page = infoPages[key];
+
+  if(!page) return;
+
+  openStaticPage(page);
+
+  if(key==="contact" && CONFIG.contactEmail){
+
+   const paragraphs = $$("#readerBody p");
+   const last = paragraphs[paragraphs.length-1];
+
+   if(last){
+
+    const emailLink = document.createElement("a");
+
+    emailLink.href = "mailto:" + CONFIG.contactEmail;
+    emailLink.textContent = CONFIG.contactEmail;
+    emailLink.className = "small-link";
+    emailLink.dir = "ltr";
+
+    last.replaceChildren(emailLink);
+   }
+  }
+ });
+});
+
+$$("[data-path]").forEach(button=>{
+
+ button.addEventListener("click",()=>{
+
+  const index = Number(button.dataset.path);
+
+  if(paths[index]){
+   openStaticPage(paths[index]);
+  }
+ });
+});
+
+$("#interviewBtn").addEventListener("click",()=>{
+ openStaticPage(interview);
+});
+
+/* ==========================================
+   آرشیو و فهرست شماره مجله
+   ========================================== */
+
+$("#issueBtn").addEventListener("click",()=>{
+
+ currentPost = null;
+
+ const content = `
+  <p class="disclaimer">
+   این شماره به عنوان نسخه آزمایشی مجله تهیه شده است.
+  </p>
+
+  <p>
+   <strong>موضوع محوری:</strong>
+   آینده جهان در آینه داده‌های مکانی
+  </p>
+
+  <p>
+   تعداد مطالب:
+   ${faNumber(posts.length)}
+  </p>
+
+  <h3>فهرست مطالب</h3>
+
+  ${posts.map((post,index)=>`
+   <div
+    style="padding:16px 0;border-bottom:1px solid var(--line)"
+   >
+    <div class="eyebrow">
+     ${faNumber(index+1)}
+     &nbsp; / &nbsp;
+     ${escapeHTML(post.type)}
+     &nbsp; / &nbsp;
+     ${escapeHTML(post.topic)}
+    </div>
+
+    <button
+     class="title-button"
+     data-related="${post.id}"
+     style="font-size:14px;margin-top:6px"
+    >
+     ${escapeHTML(post.title)}
+    </button>
+   </div>
+  `).join("")}
+ `;
+
+ openReader(
+  "فهرست مطالب شماره صفر",
+  "آرشیو دیجیتال مکان‌نامه",
+  content
+ );
+});
+
+/* ==========================================
+   پادکست مکان‌کست
+   ========================================== */
+
+function setupPodcast(){
+
+ const wave = $("#wave");
+
+ for(let i=0;i<50;i++){
+
+  const bar = document.createElement("i");
+
+  const height = Math.round(
+   12 + Math.abs(
+    Math.sin(i*1.3)*Math.cos(i*.19)
+   )*86
+  );
+
+  bar.style.setProperty("--h",height+"%");
+
+  wave.appendChild(bar);
+ }
+
+ if(CONFIG.podcastFile.trim()){
+
+  const audio = document.createElement("audio");
+
+  audio.controls = true;
+  audio.preload = "metadata";
+  audio.src = CONFIG.podcastFile;
+  audio.style.width = "100%";
+  audio.setAttribute(
+   "aria-label",
+   "پخش پادکست مکان‌کست"
+  );
+
+  audio.appendChild(
+   document.createTextNode(
+    "مرورگر شما از پخش صوت پشتیبانی نمی‌کند."
+   )
+  );
+
+  $("#audioBox").replaceChildren(audio);
+
+  audio.addEventListener("error",()=>{
+   const message = document.createElement("p");
+
+   message.className = "note";
+   message.textContent =
+    "فایل صوتی در دسترس نیست. لطفاً بعداً دوباره تلاش کنید.";
+
+   $("#audioBox").replaceChildren(message);
+  });
+ }
+}
+
+/* ==========================================
+   خبرنامه
+
+   حالت پیش‌فرض: نمایشی، بدون ارسال یا ذخیره ایمیل.
+
+   برای فعال‌سازی:
+   ۱. یک سرویس معتبر پذیرش فرم انتخاب کنید.
+   ۲. نشانی ارسال را در newsletterEndpoint وارد کنید.
+   ۳. قرارداد API سرویس را با درخواست زیر تطبیق دهید.
+   ۴. سیاست حریم خصوصی را به‌روزرسانی کنید.
+   ۵. تأیید ایمیل و لغو عضویت را در سرویس فعال کنید.
+
+   هیچ کلید محرمانه‌ای در این فایل قرار ندهید.
+   ========================================== */
+
+function setupNewsletter(){
+
+ const form = $("#newsletterForm");
+ const emailInput = $("#email");
+ const status = $("#newsStatus");
+ const submitButton =
+  form.querySelector('button[type="submit"]');
+
+ const endpoint = CONFIG.newsletterEndpoint.trim();
+
+ if(endpoint){
+
+  const consentLabel = document.createElement("label");
+
+  consentLabel.style.cssText =
+   "display:flex;align-items:flex-start;gap:8px;" +
+   "margin-top:14px;line-height:1.9";
+
+  const checkbox = document.createElement("input");
+
+  checkbox.type = "checkbox";
+  checkbox.name = "consent";
+  checkbox.required = true;
+  checkbox.style.marginTop = "5px";
+
+  const consentText = document.createElement("span");
+
+  consentText.textContent =
+   "با ارسال ایمیلم به سرویس خبرنامه و دریافت " +
+   "پیام‌های مربوط به مجله موافقم.";
+
+  consentLabel.append(checkbox,consentText);
+
+  form.insertBefore(consentLabel,status);
+
+  status.textContent =
+   "با ثبت فرم، ایمیل شما برای سرویس خبرنامه ارسال می‌شود.";
+
+  infoPages.privacy.sections =
+   infoPages.privacy.sections.map(section=>{
+
+    if(section[0] !== "اطلاعات خبرنامه"){
+     return section;
+    }
+
+    return [
+     "اطلاعات خبرنامه",
+     "فرم خبرنامه به یک سرویس دریافت اطلاعات متصل شده است. " +
+     "ارسال فرم، نشانی ایمیل را به آن سرویس منتقل می‌کند. " +
+     "مدیر سایت باید پیش از انتشار عمومی، نام سرویس، " +
+     "مدت نگهداری اطلاعات، شیوه لغو عضویت و راه درخواست " +
+     "حذف داده‌ها را در این صفحه درج کند."
+    ];
+   });
+ }
+
+ form.addEventListener("submit",async event=>{
+
+  event.preventDefault();
+
+  if(!form.reportValidity()) return;
+
+  if(!endpoint){
+
+   status.textContent =
+    "این فرم نمایشی است؛ ایمیل شما ارسال یا ذخیره نشد. " +
+    "عضویت پس از راه‌اندازی سرویس خبرنامه فعال خواهد شد.";
+
+   showToast("سرویس خبرنامه هنوز فعال نشده است.");
+
+   return;
+  }
+
+  let target;
+
+  try{
+
+   target = new URL(endpoint,location.href);
+
+   if(
+    target.protocol !== "https:" ||
+    target.username ||
+    target.password
+   ){
+    throw new Error("Invalid endpoint");
+   }
+
+  }catch{
+
+   status.textContent =
+    "تنظیمات سرویس خبرنامه معتبر نیست. " +
+    "لطفاً موضوع را به مدیر سایت اطلاع دهید.";
+
+   return;
+  }
+
+  const controller = new AbortController();
+
+  const timeout = setTimeout(()=>{
+   controller.abort();
+  },15000);
+
+  submitButton.disabled = true;
+  submitButton.textContent = "در حال ارسال…";
+  form.setAttribute("aria-busy","true");
+
+  status.textContent =
+   "درخواست شما برای سرویس خبرنامه ارسال می‌شود.";
+
+  try{
+
+   const data = new FormData();
+
+   data.append("email",emailInput.value.trim());
+   data.append("consent","true");
+   data.append("source","makannameh-newsletter");
+
+   const response = await fetch(target.href,{
+    method:"POST",
+    body:data,
+    headers:{
+     Accept:"application/json"
+    },
+    credentials:"omit",
+    signal:controller.signal
+   });
+
+   if(!response.ok){
+    throw new Error("Request failed");
+   }
+
+   status.textContent =
+    "سرویس، درخواست شما را دریافت کرد. " +
+    "اگر پیام تأیید ارسال شد، برای تکمیل عضویت آن را بررسی کنید.";
+
+   form.reset();
+
+   showToast("درخواست خبرنامه دریافت شد.");
+
+  }catch{
+
+   status.textContent =
+    "دریافت درخواست تأیید نشد. " +
+    "لطفاً اتصال اینترنت را بررسی کنید و بعداً دوباره تلاش کنید.";
+
+  }finally{
+
+   clearTimeout(timeout);
+
+   submitButton.disabled = false;
+   submitButton.textContent = "عضویت در خبرنامه";
+
+   form.removeAttribute("aria-busy");
+  }
+ });
+}
+
+/* ==========================================
+   پیوند مستقیم به مطالب
+   نمونه شناسه مطلب: #article-1
+   ========================================== */
+
+function handleArticleHash(){
+
+ const match = location.hash.match(
+  /^#article-(\d+)$/
+ );
+
+ if(!match){
+
+  if(reader.open && currentPost){
+   reader.close();
+  }
+
+  return;
+ }
+
+ const id = Number(match[1]);
+
+ const exists = posts.some(post=>post.id===id);
+
+ if(exists){
+  openArticle(id,false);
+ }else{
+  showToast("مطلب موردنظر در این شماره موجود نیست.");
+ }
+}
+
+window.addEventListener(
+ "hashchange",
+ handleArticleHash
+);
+
+/* ==========================================
+   راه‌اندازی اولیه
+   ========================================== */
+
+renderArticles();
+setupPodcast();
+setupNewsletter();
+handleArticleHash();
+
+</script>
+
+<noscript>
+ <div
+  style="
+   position:fixed;
+   bottom:15px;
+   right:5%;
+   left:5%;
+   z-index:100;
+   padding:18px;
+   background:#fff3d6;
+   color:#332b16;
+   border:1px solid #d8b76a;
+   border-radius:12px;
+   font:13px/2 Tahoma,Arial,sans-serif;
+   text-align:center
+  "
+ >
+  برای نمایش مقالات، جست‌وجو و استفاده از امکانات تعاملی
+  مکان‌نامه، جاوااسکریپت مرورگر خود را فعال کنید.
+ </div>
+</noscript>
+
+</body>
+</html>
+
